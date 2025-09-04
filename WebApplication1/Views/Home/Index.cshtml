@@ -1,0 +1,36 @@
+﻿@model List<WebApplication1.Models.Product>
+<div class="container-fluid">
+    <h1 class="text-center mb-4">Lista de Pokémon</h1>
+
+    <!-- Grid de tarjetas -->
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="card h-100">
+                    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/@(product.Id).png" class="card-img-top" alt="@product.Name" style="height: 200px; object-fit: contain;">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-capitalize">@product.Name</h5>
+                        <p class="card-text">ID: @product.Id</p>
+                        <a href="/Home/Details/@product.Id" class="btn btn-primary">Ver Detalles</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Paginación -->
+    <div class="d-flex justify-content-center mt-4">
+        @if (ViewBag.HasPrevious)
+        {
+            <a href="?page=@(ViewBag.CurrentPage - 1)" class="btn btn-secondary me-2">Anterior</a>
+        }
+
+        <span class="btn btn-outline-primary">Página @ViewBag.CurrentPage</span>
+
+        @if (ViewBag.HasNext)
+        {
+            <a href="?page=@(ViewBag.CurrentPage + 1)" class="btn btn-secondary ms-2">Siguiente</a>
+        }
+    </div>
+</div>

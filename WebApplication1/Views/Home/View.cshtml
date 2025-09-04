@@ -1,0 +1,18 @@
+﻿@model WebApplication1.Models.Product
+@{
+    ViewData["Title"] = "Detalles";
+}
+
+<div class="container">
+    <h1 class="text-center">Detalles de @Model.Name</h1>
+    <div class="text-center">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/@(Model.Id).png" alt="@Model.Name" style="width: 300px;">
+        <h2 class="text-capitalize">@Model.Name</h2>
+        <p><strong>ID:</strong> @Model.Id</p>
+        <p><strong>Altura:</strong> @Model.Height</p>
+        <p><strong>Peso:</strong> @Model.Weight</p>
+    </div>
+    <div class="text-center">
+        <a href="/Home/Index" class="btn btn-secondary">Volver a la Lista</a>
+    </div>
+</div>
